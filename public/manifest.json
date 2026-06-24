@@ -1,0 +1,21 @@
+{
+  "name": "Anuj Bishnoi — Full Stack Developer",
+  "short_name": "Anuj Bishnoi",
+  "description": "Full Stack Developer portfolio — React, Next.js, Node.js, MySQL, business systems & admin dashboards.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
