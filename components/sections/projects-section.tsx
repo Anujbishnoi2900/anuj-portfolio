@@ -95,6 +95,10 @@ function ImageCarousel({ images, title }: { images: readonly string[]; title: st
 }
 
 /* ── Link button helper ── */
+// ProjectLinks uses `null` to represent absent links (from `as const` siteConfig).
+// href accepts `string | null | undefined` so TypeScript is happy with both the
+// data model and optional prop usage. Internally null and undefined are unified
+// via `resolvedHref` — the <a> tags only ever receive a real string.
 function LinkBtn({
   href,
   icon: Icon,
@@ -102,13 +106,16 @@ function LinkBtn({
   variant = 'ghost',
   disabled,
 }: {
-  href?: string;
+  href?: string | null;
   icon: React.ElementType;
   label: string;
   variant?: 'primary' | 'ghost';
   disabled?: boolean;
 }) {
-  if (disabled || !href) {
+  // Normalise null → undefined so falsy checks are consistent.
+  const resolvedHref: string | undefined = href ?? undefined;
+
+  if (disabled || !resolvedHref) {
     return (
       <span
         title={`${label} — Coming Soon`}
@@ -123,7 +130,7 @@ function LinkBtn({
   if (variant === 'primary') {
     return (
       <a
-        href={href}
+        href={resolvedHref}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-amber-400 px-4 py-2 text-[10px] font-semibold uppercase tracking-cinema text-[#0A0A0A] shadow-gold transition-all duration-200 hover:scale-[1.03] hover:shadow-gold-lg sm:px-5 sm:py-2.5 sm:text-[11px]"
@@ -135,7 +142,7 @@ function LinkBtn({
   }
   return (
     <a
-      href={href}
+      href={resolvedHref}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[10px] uppercase tracking-cinema text-white/60 transition-all duration-200 hover:border-gold/30 hover:bg-gold/[0.07] hover:text-white sm:px-5 sm:py-2.5 sm:text-[11px]"
