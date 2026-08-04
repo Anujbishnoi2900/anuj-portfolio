@@ -25,6 +25,7 @@ export function Footer() {
           {/* Links */}
           <nav className="flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-cinema text-white/30" aria-label="Footer navigation">
             {[
+              { href: '#resume',                  label: 'Resume'    },
               { href: siteConfig.links.github,   label: 'GitHub'    },
               { href: siteConfig.links.linkedin,  label: 'LinkedIn'  },
               { href: siteConfig.links.email,     label: 'Email'     },

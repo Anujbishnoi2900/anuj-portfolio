@@ -4,6 +4,7 @@ import { ProjectsSection }    from '@/components/sections/projects-section';
 import { DemoSection }        from '@/components/sections/demo-section';
 import { ServicesSection }    from '@/components/sections/services-section';
 import { HowIWorkSection }    from '@/components/sections/how-i-work-section';
+import { ResumeSection }      from '@/components/sections/resume-section';
 import { ContactFormSection } from '@/components/sections/contact-form-section';
 import { ContactCtaSection }  from '@/components/sections/contact-cta-section';
 import { Footer }             from '@/components/sections/footer';
@@ -18,6 +19,7 @@ export default function HomePage() {
       <DemoSection />
       <ServicesSection />
       <HowIWorkSection />
+      <ResumeSection />
       <ContactFormSection />
       <ContactCtaSection />
       <Footer />

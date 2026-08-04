@@ -30,7 +30,7 @@ export function HowIWorkSection() {
             const Icon = ICONS[item.icon] ?? Search;
             return (
               <Reveal key={item.title} delay={i * 0.08}>
-                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/[0.07] bg-surface/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-gold/20 hover:shadow-[0_0_30px_rgba(212,175,55,0.07)] sm:p-7">
+                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/[0.07] bg-surface/50 p-4 backdrop-blur-sm transition-all duration-300 hover:border-gold/20 hover:shadow-[0_0_30px_rgba(212,175,55,0.07)] sm:p-7">
                   <div className="flex items-start gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/[0.08] text-gold transition-colors duration-300 group-hover:bg-gold/[0.15]">
                       <Icon className="h-5 w-5" />

@@ -46,12 +46,12 @@ export function AboutSection() {
 
             {/* ── Photo column ── */}
             <Reveal>
-              <div className="relative h-full min-h-[420px] overflow-hidden rounded-t-[2rem] lg:rounded-l-[2rem] lg:rounded-tr-none">
+              <div className="relative h-full min-h-[340px] overflow-hidden rounded-t-[2rem] xs:min-h-[400px] sm:min-h-[460px] lg:rounded-l-[2rem] lg:rounded-tr-none lg:min-h-[520px]">
                 <Image
                   src="/images/anuj-photo.png"
                   alt="Anuj Bishnoi — Full Stack Developer"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   loading="lazy"
                 />
@@ -65,11 +65,11 @@ export function AboutSection() {
             </Reveal>
 
             {/* ── Content column ── */}
-            <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col justify-between gap-6 p-4 sm:gap-8 sm:p-8 lg:p-10">
               <Reveal>
                 <div>
                   <div className="section-label">About Me</div>
-                  <h2 className="text-4xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
+                  <h2 className="text-3xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
                     {siteConfig.name} Bishnoi
                   </h2>
 
@@ -87,7 +87,7 @@ export function AboutSection() {
                   </p>
 
                   {/* Animated stats */}
-                  <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div className="mt-8 grid grid-cols-2 gap-3 min-[400px]:grid-cols-4">
                     {STATS.map((s) => (
                       <StatCard key={s.label} {...s} />
                     ))}
@@ -106,7 +106,7 @@ export function AboutSection() {
 
               {/* Stack chips */}
               <Reveal delay={0.1}>
-                <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 lg:grid-cols-4">
                   {siteConfig.stack.map((item) => (
                     <div
                       key={item}

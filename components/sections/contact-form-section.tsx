@@ -13,7 +13,7 @@ interface FormData {
   phone: string;
   subject: string;
   message: string;
-  company: string; // honeypot — must stay empty, never shown to real users
+  company: string;
 }
 interface FormErrors {
   name?: string;
@@ -137,17 +137,14 @@ export function ContactFormSection() {
 
   return (
     <section id="contact-form" className="section-space">
-      {/* Light background panel */}
-      <div className="absolute inset-0 pointer-events-none" />
-
       <Container>
         <Reveal>
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center sm:mb-12">
             <div className="inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-gold/[0.08] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-cinema text-gold shadow-gold">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
               Get In Touch
             </div>
-            <h2 className="mt-4 text-4xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-3xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
               Let&apos;s build something{' '}
               <span className="bg-gradient-to-r from-gold to-amber-400 bg-clip-text text-transparent">
                 great
@@ -159,27 +156,27 @@ export function ContactFormSection() {
           </div>
         </Reveal>
 
-        {/* Main card — light background */}
         <Reveal delay={0.08}>
           <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_32px_80px_rgba(0,0,0,0.5),0_0_0_1px_rgba(37,99,235,0.08)]">
-            <div className="grid lg:grid-cols-2">
+            {/* Stack vertically on mobile, side-by-side on lg */}
+            <div className="flex flex-col lg:grid lg:grid-cols-2">
 
-              {/* LEFT — contact info, dark with blue tint */}
-              <div className="flex flex-col justify-between gap-8 bg-gradient-to-br from-gold/[0.08] via-surface to-amber-400/[0.04] p-8 sm:p-10 lg:p-12 border-r border-white/[0.06]">
+              {/* LEFT — contact info */}
+              <div className="flex flex-col justify-between gap-6 bg-gradient-to-br from-gold/[0.08] via-surface to-amber-400/[0.04] p-6 sm:gap-8 sm:p-8 lg:border-r lg:border-white/[0.06] lg:p-12">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold/70">
                     Contact Info
                   </p>
-                  <h3 className="mt-2 text-3xl font-semibold leading-tight text-white sm:text-4xl">
+                  <h3 className="mt-2 text-2xl font-semibold leading-tight text-white sm:text-3xl lg:text-4xl">
                     Reach out<br />anytime
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/55">
+                  <p className="mt-3 text-[13px] leading-relaxed text-white/55 sm:mt-4 sm:text-sm">
                     I&apos;m available for freelance projects, full stack development work, and business tool builds. Response time is usually within a few hours.
                   </p>
                 </div>
 
                 {/* Contact cards */}
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-2 sm:gap-3">
                   {contactLinks.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -188,16 +185,16 @@ export function ContactFormSection() {
                         href={item.href}
                         target={item.label !== 'Call / Message' ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        className={`group flex items-center gap-4 rounded-2xl border bg-surface/60 p-4 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card ${item.border}`}
+                        className={`group flex items-center gap-3 rounded-2xl border bg-surface/60 p-3 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card sm:gap-4 sm:p-4 ${item.border}`}
                       >
-                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${item.color}`}>
-                          <Icon className="h-4.5 w-4.5" />
+                        <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 ${item.color}`}>
+                          <Icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                             {item.label}
                           </div>
-                          <div className="mt-0.5 truncate text-sm font-medium text-white/80">
+                          <div className="mt-0.5 truncate text-[13px] font-medium text-white/80 sm:text-sm">
                             {item.value}
                           </div>
                         </div>
@@ -206,11 +203,10 @@ export function ContactFormSection() {
                     );
                   })}
                 </div>
-
               </div>
 
-              {/* RIGHT — form, dark */}
-              <div className="flex flex-col bg-bg/40 p-8 sm:p-10 lg:p-12 backdrop-blur-sm">
+              {/* RIGHT — form */}
+              <div className="flex flex-col border-t border-white/[0.06] bg-bg/40 p-6 backdrop-blur-sm sm:p-8 lg:border-t-0 lg:p-12">
                 <AnimatePresence mode="wait">
                   {status === 'success' ? (
                     <motion.div
@@ -218,9 +214,9 @@ export function ContactFormSection() {
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
-                      className="flex flex-1 flex-col items-center justify-center gap-5 text-center"
+                      className="flex flex-1 flex-col items-center justify-center gap-5 py-10 text-center"
                     >
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/25">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/15">
                         <CheckCircle className="h-8 w-8 text-emerald-400" />
                       </div>
                       <div>
@@ -241,13 +237,13 @@ export function ContactFormSection() {
                       key="form"
                       onSubmit={handleSubmit}
                       noValidate
-                      className="relative flex flex-1 flex-col gap-5"
+                      className="relative flex flex-1 flex-col gap-4 sm:gap-5"
                     >
                       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
                         Send a Message
                       </p>
 
-                      {/* Honeypot — hidden from real users, traps bots. Do not remove. */}
+                      {/* Honeypot */}
                       <input
                         type="text"
                         name="company"
@@ -259,7 +255,7 @@ export function ContactFormSection() {
                         className="absolute -left-[9999px] h-0 w-0 opacity-0"
                       />
 
-                      <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
                         {/* Full Name */}
                         <div>
                           <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-white/55">
@@ -381,14 +377,14 @@ export function ContactFormSection() {
                         </p>
                       )}
 
-                      <div className="flex items-center justify-between pt-1">
-                        <p className="text-[10px] text-white/35">
+                      <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-[10px] text-white/35 text-center sm:text-left">
                           Sent to {siteConfig.email}
                         </p>
                         <button
                           type="submit"
                           disabled={status === 'loading'}
-                          className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-gold to-amber-400 px-7 py-3 text-[11px] font-semibold uppercase tracking-cinema text-[#0A0A0A] shadow-gold transition-all duration-300 hover:scale-[1.02] hover:shadow-gold-lg disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold to-amber-400 px-7 py-3 text-[11px] font-semibold uppercase tracking-cinema text-[#0A0A0A] shadow-gold transition-all duration-300 hover:scale-[1.02] hover:shadow-gold-lg disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         >
                           {status === 'loading' ? (
                             <>

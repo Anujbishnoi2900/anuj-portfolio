@@ -165,6 +165,25 @@ button, a, [role="button"] {
   transition-duration: 200ms;
 }
 
+/* ── Mobile: prevent any element from overflowing viewport width ── */
+@media (max-width: 767px) {
+  img, video, svg { max-width: 100%; }
+  .container-shell { padding-left: 1rem; padding-right: 1rem; }
+  /* Keep gold-ring from causing horizontal scroll on tiny screens */
+  .gold-ring { display: none; }
+}
+
+@media (min-width: 480px) {
+  .container-shell { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .gold-ring { display: block; }
+}
+
+/* ── Prevent word/text overflow everywhere ── */
+p, h1, h2, h3, h4, h5, h6, span, li, a {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
 /* Focus visible — keyboard nav */
 :focus-visible {
   outline: 2px solid rgba(212,175,55,0.7);

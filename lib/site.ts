@@ -10,7 +10,7 @@ export const siteConfig = {
   // Resume is live at /public/resume-anuj-bishnoi.pdf — View/Download buttons
   // now appear automatically in the navbar and About section. Set this back
   // to null any time to revert to the "Resume Coming Soon" placeholder.
-  resumeUrl: 'https://anujdev.site/resume-anuj-bishnoi.pdf' as string | null,
+  resumeUrl: '/resume-anuj-bishnoi.pdf' as string | null,
   links: {
     github: 'https://github.com/Anujbishnoi2900',
     linkedin: 'https://www.linkedin.com/in/anuj-bishnoi-a42826317',
