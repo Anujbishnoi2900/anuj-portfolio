@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from 'next';
 import { inter } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import './globals.css';
@@ -9,14 +8,14 @@ import { CustomCursor } from '@/components/ui/custom-cursor';
 
 const BASE_URL = 'https://anujdev.site';
 
-export const metadata: Metadata = {
+export const metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: 'Anuj Bishnoi | Full Stack Developer',
     template: '%s | Anuj Bishnoi',
   },
   description:
-    'Full Stack Developer specializing in Node.js, Express.js, React.js, MySQL, Docker, Kubernetes, CI/CD, WebSockets, REST APIs, and scalable web applications.',
+    'Full Stack Developer with 2 years of experience in React.js, Node.js, Express.js, and MySQL, building scalable web applications and REST APIs.',
   keywords: [
     'Anuj Bishnoi',
     'Full Stack Developer',
@@ -25,17 +24,11 @@ export const metadata: Metadata = {
     'Express.js Developer',
     'JavaScript Developer',
     'Backend Developer',
-    'Docker',
-    'Kubernetes',
-    'CI/CD',
-    'WebSocket',
     'MySQL',
+    'MongoDB',
     'REST API',
     'Software Engineer',
     'Portfolio',
-    'Resume',
-    'CV',
-    'Hire Developer India',
   ],
   authors: [{ name: 'Anuj Bishnoi', url: BASE_URL }],
   creator: 'Anuj Bishnoi',
@@ -46,7 +39,7 @@ export const metadata: Metadata = {
     siteName: 'Anuj Bishnoi Portfolio',
     title: 'Anuj Bishnoi | Full Stack Developer',
     description:
-      'Full Stack Developer specializing in Node.js, Express.js, React.js, MySQL, Docker, Kubernetes, CI/CD, WebSockets, REST APIs, and scalable web applications.',
+      'Full Stack Developer with 2 years of experience in React.js, Node.js, Express.js, and MySQL, building scalable web applications and REST APIs.',
     images: [
       {
         url: `${BASE_URL}/og-image.png`,
@@ -60,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Anuj Bishnoi | Full Stack Developer',
     description:
-      'Full Stack Developer specializing in Node.js, Express.js, React.js, MySQL, Docker, Kubernetes, CI/CD, WebSockets, REST APIs, and scalable web applications.',
+      'Full Stack Developer with 2 years of experience in React.js, Node.js, Express.js, and MySQL, building scalable web applications and REST APIs.',
     images: [`${BASE_URL}/og-image.png`],
   },
   robots: {
@@ -74,7 +67,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: '#0A0A0A',
   colorScheme: 'dark',
   width: 'device-width',
@@ -104,9 +97,7 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
       <head>

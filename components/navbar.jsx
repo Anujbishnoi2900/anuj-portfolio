@@ -15,7 +15,6 @@ const items = [
   { href: '#demo',         label: 'Demo'     },
   { href: '#services',     label: 'Services' },
   { href: '#how-i-work',   label: 'Process'  },
-  { href: '#resume',       label: 'Resume'   },
   { href: '#contact-form', label: 'Contact'  },
 ];
 
@@ -114,7 +113,7 @@ export function Navbar() {
               </span>
               <Link
                 href="#contact-form"
-                className="hidden rounded-full border border-gold/30 bg-gold/[0.08] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-cinema text-gold shadow-[0_0_16px_rgba(212,175,55,0.12)] transition-all duration-300 hover:border-gold/60 hover:bg-gold/[0.15] hover:shadow-[0_0_24px_rgba(212,175,55,0.25)] lg:inline-flex"
+                className="hidden rounded-full border border-gold/30 bg-gold/[0.08] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-cinema text-gold shadow-[0_0_16px_rgba(212,175,55,0.12)] transition-all duration-300 hover:border-gold/60 hover:bg-gold/[0.15] hover:shadow-[0_0_24px_rgba(212,175,55,0.25)] sm:inline-flex"
               >
                 Let&apos;s Talk
               </Link>
@@ -151,22 +150,13 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <div className="mt-2 flex flex-col gap-2">
-            <Link
-              href="#resume"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-gold/20 bg-gold/[0.06] px-5 py-3 text-center text-[12px] font-semibold uppercase tracking-cinema text-gold"
-            >
-              Resume / CV
-            </Link>
-            <Link
-              href="#contact-form"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-full bg-gradient-to-r from-gold to-amber-400 px-5 py-3 text-center text-[12px] font-semibold uppercase tracking-cinema text-[#0A0A0A]"
-            >
-              Let&apos;s Talk
-            </Link>
-          </div>
+          <Link
+            href="#contact-form"
+            onClick={() => setMobileOpen(false)}
+            className="mt-2 rounded-full bg-gradient-to-r from-gold to-amber-400 px-5 py-3 text-center text-[12px] font-semibold uppercase tracking-cinema text-[#0A0A0A]"
+          >
+            Let&apos;s Talk
+          </Link>
         </nav>
       </motion.div>
     </>

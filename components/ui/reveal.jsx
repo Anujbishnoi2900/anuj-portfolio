@@ -8,11 +8,6 @@ export function Reveal({
   className,
   delay = 0,
   y = 28,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-  y?: number;
 }) {
   return (
     <motion.div

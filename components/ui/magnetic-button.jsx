@@ -2,7 +2,6 @@
 
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import Link from 'next/link';
-import { MouseEvent } from 'react';
 import { cn } from '@/lib/utils';
 
 export function MagneticButton({
@@ -11,19 +10,13 @@ export function MagneticButton({
   variant = 'primary',
   className,
   external = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: 'primary' | 'secondary';
-  className?: string;
-  external?: boolean;
 }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 180, damping: 16 });
   const sy = useSpring(y, { stiffness: 180, damping: 16 });
 
-  const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
+  const onMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left - rect.width / 2) * 0.18);
     y.set((e.clientY - rect.top - rect.height / 2) * 0.2);

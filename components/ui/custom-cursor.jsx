@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 export function CustomCursor() {
-  const dotRef  = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef  = useRef(null);
+  const ringRef = useRef(null);
 
   useEffect(() => {
     // Only on non-touch desktop
@@ -16,15 +16,15 @@ export function CustomCursor() {
 
     let mx = -100, my = -100;
     let rx = -100, ry = -100;
-    let raf: number;
+    let raf;
 
-    const onMove = (e: MouseEvent) => {
+    const onMove = (e) => {
       mx = e.clientX;
       my = e.clientY;
       dot.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
     };
 
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const lerp = (a, b, t) => a + (b - a) * t;
 
     const tick = () => {
       rx = lerp(rx, mx, 0.1);

@@ -6,12 +6,6 @@ export function SectionHeading({
   description,
   align = 'left',
   className,
-}: {
-  label: string;
-  title: string;
-  description?: string;
-  align?: 'left' | 'center';
-  className?: string;
 }) {
   return (
     <div className={cn(align === 'center' && 'mx-auto max-w-3xl text-center', className)}>

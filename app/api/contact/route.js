@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
 export const runtime = 'nodejs';
@@ -10,9 +10,9 @@ export const runtime = 'nodejs';
 // Redis (free tier works well on Vercel) — see README / final report.
 const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
 const RATE_LIMIT_MAX = 3; // max submissions per IP per window
-const hits = new Map<string, { count: number; reset: number }>();
+const hits = new Map();
 
-function isRateLimited(ip: string): boolean {
+function isRateLimited(ip) {
   const now = Date.now();
   const entry = hits.get(ip);
   if (!entry || now > entry.reset) {
@@ -23,7 +23,7 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT_MAX;
 }
 
-function getClientIp(req: NextRequest): string {
+function getClientIp(req) {
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
   return req.headers.get('x-real-ip') ?? 'unknown';
@@ -32,11 +32,11 @@ function getClientIp(req: NextRequest): string {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Strips CR/LF so user input can never inject extra SMTP/email headers.
-function sanitizeHeaderValue(value: string): string {
+function sanitizeHeaderValue(value) {
   return value.replace(/[\r\n]+/g, ' ').trim();
 }
 
-function escapeHtml(value: string): string {
+function escapeHtml(value) {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -45,7 +45,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#039;');
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req) {
   try {
     const ip = getClientIp(req);
     if (isRateLimited(ip)) {
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.GMAIL_USER,   // your gmail e.g. anujbeniwal96929@gmail.com
+        user: process.env.GMAIL_USER,   // your gmail e.g. anujbishnoi93061@gmail.com
         pass: process.env.GMAIL_PASS,   // 16-char App Password from Google Account
       },
     });

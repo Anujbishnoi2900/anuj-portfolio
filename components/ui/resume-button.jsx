@@ -4,18 +4,15 @@ import { Download, Eye, FileClock } from 'lucide-react';
 import { siteConfig } from '@/lib/site';
 
 /**
- * Future-ready resume CTA.
+ * Resume CTA.
  *
- * Right now `siteConfig.resumeUrl` is null, so this renders a disabled
- * "Resume Coming Soon" pill — never a broken link.
- *
- * To enable once a resume is ready:
- *   1. Add the PDF to /public, e.g. /public/resume-anuj-bishnoi.pdf
- *   2. Set `resumeUrl: '/resume-anuj-bishnoi.pdf'` in lib/site.ts
- * That's it — View Resume + Download Resume buttons appear automatically
- * everywhere this component is used, with no other code changes needed.
+ * Reads `siteConfig.resumeUrl` from lib/site.js. When set (as it is now,
+ * pointing at /resume-anuj-bishnoi.pdf), View Resume + Download Resume
+ * buttons appear automatically everywhere this component is used.
+ * If resumeUrl is ever set back to null, this falls back to a disabled
+ * "Resume Coming Soon" pill instead of a broken link.
  */
-export function ResumeButton({ className = '' }: { className?: string }) {
+export function ResumeButton({ className = '' }) {
   const { resumeUrl } = siteConfig;
 
   if (!resumeUrl) {

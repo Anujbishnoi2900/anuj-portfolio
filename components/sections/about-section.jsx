@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { Briefcase } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Reveal } from '@/components/ui/reveal';
 import { ResumeButton } from '@/components/ui/resume-button';
@@ -11,12 +12,12 @@ import { siteConfig } from '@/lib/site';
 const STATS = [
   { value: '3+',   label: 'Projects Shipped'  },
   { value: '10+',  label: 'Technologies'       },
-  { value: '1yr',  label: 'Full Stack XP'      },
+  { value: '2yr',  label: 'Full Stack XP'      },
   { value: '100%', label: 'Responsive Design'  },
 ];
 
-function StatCard({ value, label }: { value: string; label: string }) {
-  const ref   = useRef<HTMLDivElement>(null);
+function StatCard({ value, label }) {
+  const ref   = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-10% 0px' });
 
   return (
@@ -46,12 +47,12 @@ export function AboutSection() {
 
             {/* ── Photo column ── */}
             <Reveal>
-              <div className="relative h-full min-h-[340px] overflow-hidden rounded-t-[2rem] xs:min-h-[400px] sm:min-h-[460px] lg:rounded-l-[2rem] lg:rounded-tr-none lg:min-h-[520px]">
+              <div className="relative h-full min-h-[420px] overflow-hidden rounded-t-[2rem] lg:rounded-l-[2rem] lg:rounded-tr-none">
                 <Image
                   src="/images/anuj-photo.png"
                   alt="Anuj Bishnoi — Full Stack Developer"
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   loading="lazy"
                 />
@@ -65,11 +66,11 @@ export function AboutSection() {
             </Reveal>
 
             {/* ── Content column ── */}
-            <div className="flex flex-col justify-between gap-6 p-4 sm:gap-8 sm:p-8 lg:p-10">
+            <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
               <Reveal>
                 <div>
                   <div className="section-label">About Me</div>
-                  <h2 className="text-3xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
+                  <h2 className="text-4xl font-semibold leading-[0.92] text-white sm:text-5xl lg:text-6xl">
                     {siteConfig.name} Bishnoi
                   </h2>
 
@@ -87,7 +88,7 @@ export function AboutSection() {
                   </p>
 
                   {/* Animated stats */}
-                  <div className="mt-8 grid grid-cols-2 gap-3 min-[400px]:grid-cols-4">
+                  <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {STATS.map((s) => (
                       <StatCard key={s.label} {...s} />
                     ))}
@@ -104,9 +105,47 @@ export function AboutSection() {
                 </div>
               </Reveal>
 
+              {/* Work experience — from resume */}
+              <Reveal delay={0.06}>
+                <div className="space-y-3">
+                  <div className="section-label">Experience</div>
+                  {siteConfig.experienceHistory.map((job) => (
+                    <div
+                      key={job.company}
+                      className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="flex items-start gap-3">
+                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/[0.08] text-gold">
+                            <Briefcase className="h-4 w-4" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-semibold text-white">{job.role}</div>
+                            <div className="text-[12px] text-white/50">
+                              {job.company} · {job.location}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="rounded-full border border-white/[0.07] px-3 py-1 text-[10px] uppercase tracking-cinema text-white/40">
+                          {job.period}
+                        </div>
+                      </div>
+                      <ul className="mt-4 space-y-1.5 pl-1">
+                        {job.points.map((point) => (
+                          <li key={point} className="flex gap-2 text-[13px] leading-relaxed text-white/55">
+                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-gold/60" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+
               {/* Stack chips */}
               <Reveal delay={0.1}>
-                <div className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-3 lg:grid-cols-4">
+                <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
                   {siteConfig.stack.map((item) => (
                     <div
                       key={item}

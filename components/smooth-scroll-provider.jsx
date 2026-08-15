@@ -3,18 +3,18 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
-export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+export function SmoothScrollProvider({ children }) {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
       smoothWheel: true,
       touchMultiplier: 1.2,
-      easing: (t: number) => 1 - Math.pow(1 - t, 4)
+      easing: (t) => 1 - Math.pow(1 - t, 4)
     });
 
     let frame = 0;
 
-    const raf = (time: number) => {
+    const raf = (time) => {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
     };
